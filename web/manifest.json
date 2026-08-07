@@ -1,6 +1,6 @@
 {
-    "name": "pengingatsederhana",
-    "short_name": "pengingatsederhana",
+    "name": "Pengingat",
+    "short_name": "Pengingat",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

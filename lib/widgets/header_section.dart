@@ -8,12 +8,14 @@ class HeaderSection extends StatelessWidget {
   const HeaderSection({
     super.key,
     required this.onAddTap,
+    this.onTestTap,
     required this.active,
     required this.completed,
     required this.total,
   });
 
   final VoidCallback onAddTap;
+  final VoidCallback? onTestTap;
   final int active;
   final int completed;
   final int total;
@@ -90,6 +92,16 @@ class HeaderSection extends StatelessWidget {
                         height: 1.2,
                       ),
                     ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'Fabio Christanto',
+                      style: GoogleFonts.spaceGrotesk(
+                        color: Colors.white.withValues(alpha: 0.8),
+                        fontSize: 14,
+                        fontWeight: FontWeight.w500,
+                        height: 1.2,
+                      ),
+                    ),
                     const SizedBox(height: 4),
                     Text(
                       todayLabel,
@@ -126,6 +138,53 @@ class HeaderSection extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: 8),
+              // Menu: uji notifikasi
+              PopupMenuButton<String>(
+                onSelected: (value) {
+                  if (value == 'test') onTestTap?.call();
+                },
+                color: Theme.of(context).cardColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(14),
+                ),
+                position: PopupMenuPosition.under,
+                offset: const Offset(0, 8),
+                itemBuilder: (context) => [
+                  PopupMenuItem(
+                    value: 'test',
+                    child: Row(
+                      children: [
+                        Icon(
+                          Icons.notifications_active_outlined,
+                          size: 17,
+                          color: Theme.of(context).colorScheme.onSurfaceVariant,
+                        ),
+                        const SizedBox(width: 10),
+                        const Text(
+                          'Uji Notifikasi',
+                          style: TextStyle(fontSize: 13),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+                child: Container(
+                  height: 40,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(24),
+                  ),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 12),
+                    child: Icon(
+                      Icons.more_vert,
+                      color: Colors.white,
+                      size: 18,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(width: 8),
               SizedBox(
                 height: 40,
                 child: ElevatedButton.icon(
@@ -153,7 +212,7 @@ class HeaderSection extends StatelessWidget {
           ),
 
           // Stats - inside the header
-          const SizedBox(height: 28),
+          const SizedBox(height: 24),
           StatusCards(
             active: active,
             completed: completed,
